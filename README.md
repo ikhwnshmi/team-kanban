@@ -27,19 +27,74 @@ I used an iterative prompt workflow: start with core functionality, then add fea
 
 ## Final Prompts
 
-Below is the key prompt used to guide the implementation of the kanban board features:
+Below are the main step-by-step prompts used during the Gemini prompt workflow.
+
+### Phase 1: Setup
+
+Open a new Vite React app and install Tailwind:
+
+```bash
+npm create vite@latest team-kanban -- --template react
+cd team-kanban
+npm install
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+```
+
+### Phase 2: Prompt Chain
+
+#### Step 1: Data Models & State Management
 
 ```text
-Build a React + Vite kanban board web app with these features:
-- columns with add/delete/rename and reorder support
-- task cards with title, description, assignee, priority, due date, completion status, and archive/delete actions
-- drag-and-drop tasks between columns and reorder columns in a separate manager panel
-- task edit modal for updating task details
-- filters for search, assignee, color label, completed status, and archived tasks
-- persistent storage using localStorage
-- a clean responsive UI using Tailwind CSS
-- task card styling that highlights priority and uses a small color tag dot
-- ability to add new assignees from the UI
+I am building a client-side Kanban board in React. First, I need to set up my state management using localStorage so data persists on refresh.
+Please write a custom React hook called useLocalStorage.
+Then, define the initial mock data structure. I need an array of 4 columns ('To Do', 'In Progress', 'In Review', 'Done'), an array of 3 mock users with avatar URLs, and a starting array of tasks (each task should have an id, title, description, columnId, assignee, and color label). Give me the code for the hook and the initial data constants.
+```
+
+#### Step 2: The Core UI Shell & Columns
+
+```text
+Great. Now let's build the main layout using Tailwind CSS. I want a modern, clean UI with a light gray background (bg-gray-50).
+Please create a Board component. It should map over the columns we defined and render a Column component for each.
+The Column component should have a slightly darker gray background (bg-gray-100), rounded corners, and a title at the top. For now, just render the column structures side-by-side in a horizontally scrollable flex container.
+```
+
+#### Step 3: Task Cards
+
+```text
+Now let's create the TaskCard component. This component should take a task object as a prop.
+Using Tailwind CSS, style the card to be pure white (bg-white), with a subtle border and a shadow that increases on hover (shadow-sm hover:shadow-md).
+Inside the card, display the task title (high contrast, text-gray-900), a truncated description, a colored label pill, and the assignee's avatar image. Update the Column component to map through the tasks and render these cards.
+```
+
+#### Step 4: Drag and Drop (The Tricky Part)
+
+```text
+I want to add drag-and-drop functionality so users can move tasks between columns. Let's use the @dnd-kit/core and @dnd-kit/sortable libraries.
+Please provide the terminal command to install what I need.
+Then, show me how to wrap my Board component in a DndContext and update my Column and TaskCard components to be droppable and draggable respectively. Include the onDragEnd logic to update my state when a task changes columns.
+```
+
+#### Step 5: The Task Modal
+
+```text
+Next, we need a modal for task details. Create a TaskModal component.
+When a user clicks on a TaskCard, this modal should open as an overlay over the board.
+The modal needs inputs to edit the task title, a textarea for the description, a dropdown to change the assignee, and a way to apply colored labels. Include a 'Save' button that updates the main state and a 'Close' button.
+```
+
+#### Step 6: Search & Filtering Control Bar
+
+```text
+Finally, let's add a control bar at the top of the board.
+Create a TopBar component that includes:
+
+A search input to filter tasks by title.
+
+A dropdown to filter the board by assignee.
+
+A dropdown to filter by colored labels.
+Show me how to apply these filters to the tasks array before passing them to the columns so that the board only displays matching tasks.
 ```
 
 ## Instructions
