@@ -27,6 +27,8 @@ I used an iterative prompt workflow: start with core functionality, then add fea
 
 ## Final Prompts
 
+These prompt steps document the development workflow used during implementation. They are optional context for reviewers and are not required for a user to run the app.
+
 Below are the main step-by-step prompts used during the Gemini prompt workflow.
 
 ### Phase 1: Setup
@@ -117,6 +119,24 @@ To build for production:
 ```bash
 npm run build
 ```
+
+## How to Use
+
+- The board starts with sample columns and tasks so you can use it immediately.
+- Click any task card to open the task edit modal.
+- Edit the task title, description, assignee, priority, due date, and completion status.
+- Save the modal to update the task.
+- Drag tasks between columns to move them through the workflow.
+- Use the search and filter controls at the top to find tasks by title, assignee, or color label.
+- Completed tasks can be marked with the completion checkbox.
+- Archive or delete tasks using the buttons on each card.
+- Add new assignees from the UI to assign tasks to team members.
+- All changes are saved automatically in browser `localStorage`.
+
+## Notes
+
+- The app begins with example data, and any task or column changes persist across refreshes.
+- If you want to restore the original sample board, clear this app's data from your browser local storage.
 
 ## Challenges & Iterations
 
